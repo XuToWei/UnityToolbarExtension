@@ -18,8 +18,12 @@ namespace ToolbarExtension
 #if UNITY_6000_3_OR_NEWER
         private static MainToolbarElement CreateCustomElement(Func<VisualElement> createElement)
         {
+#if UNITY_6000_7_OR_NEWER
+            return new MainToolbarCustomElement(createElement);
+#else
             var customType = typeof(MainToolbarButton).Assembly.GetType("UnityEditor.Toolbars.MainToolbarCustom");
             return (MainToolbarElement)Activator.CreateInstance(customType, new object[] { createElement });
+#endif
         }
 
         [MainToolbarElement("Toolbar Extension/Left", defaultDockPosition = MainToolbarDockPosition.Left)]
